@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lahore Trip Planner</title>
+<style>
+:root{--green:#176b50;--green2:#238765;--ink:#17251f;--muted:#68766f;--paper:#f6f7f2;--line:#e1e7df;--white:#fff;--gold:#d69a42}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{background:#102d24;color:#fff;padding:18px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:800;letter-spacing:.3px;font-size:18px}.brand span{color:#a9d6bd}.nav{font-size:13px;color:#d5e5db}
+.hero{background:linear-gradient(110deg,rgba(9,38,29,.93),rgba(16,64,48,.72)),radial-gradient(circle at 82% 20%,rgba(183,215,192,.22),transparent 28%),linear-gradient(135deg,#123b2d,#245d46 58%,#102d24);color:white;padding:68px 22px 76px}
+.hero-inner{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;color:#b9ddc8}.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:1.03;margin:12px 0;max-width:700px}.hero p{max-width:590px;color:#e0ece5;font-size:16px;margin:0 0 24px}.hero a{display:inline-block;background:#fff;color:#174b38;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:750;font-size:14px}
+main{max-width:1120px;margin:-30px auto 60px;padding:0 22px;position:relative}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px rgba(26,48,37,.07);padding:26px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}.section-head h2{font-family:Georgia,serif;font-size:27px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{background:#eaf4ed;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.wide{grid-column:span 2}label{font-size:12px;font-weight:750;color:#34453c}input,select{width:100%;border:1px solid #dce4dc;background:#fff;border-radius:9px;padding:11px 12px;font:inherit;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #23876518}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:8px 10px;border-radius:9px;font-size:12px;color:#46564d}.check input{width:auto;margin:0;accent-color:var(--green)}.actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:5px}.primary{border:0;background:var(--green);color:#fff;padding:13px 19px;border-radius:10px;font-weight:800;cursor:pointer}.primary:hover{background:#10563e}.hint{font-size:11px;color:var(--muted)}
+.results{margin-top:24px;display:none}.results.show{display:block}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric{background:#f3f7f2;border:1px solid #e4ece3;padding:13px;border-radius:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:19px}.itinerary{display:grid;gap:12px}.stop{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:13px;padding:15px}.time{color:var(--green);font-weight:850;font-size:13px}.stop h3{margin:0;font-size:16px}.stop p{margin:4px 0 0;color:var(--muted);font-size:12px}.cost{font-size:12px;font-weight:800;white-space:nowrap}.pill{display:inline-block;margin-top:7px;margin-right:5px;background:#f0f4ef;color:#52635a;padding:3px 7px;border-radius:20px;font-size:10px}.notice{margin-top:15px;padding:12px 14px;background:#fff8e9;border:1px solid #f0dfb8;border-radius:10px;color:#72551e;font-size:12px}.empty{padding:22px;border:1px dashed #cdd8ce;border-radius:12px;color:var(--muted);text-align:center}.map-panel{margin-top:24px}.map-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,.8fr);gap:16px}.map-canvas{border:1px solid #dce4d8;border-radius:14px;overflow:hidden;background:#eef1e4}.map-art{display:block;width:100%;height:auto;min-height:260px}.map-pin{cursor:pointer;outline:none}.map-pin circle{fill:#176b50;stroke:#fff;stroke-width:3}.map-pin text{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}.map-pin.food circle{fill:#b87927}.map-pin.nature circle{fill:#43845a}.map-pin:focus circle,.map-pin:hover circle{stroke:#17251f;stroke-width:5}.map-info{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fbfcf8}.map-info-icon{font-size:32px}.map-info h3{margin:7px 0 5px;font-size:18px}.map-info p{margin:0;color:var(--muted);font-size:13px}.map-legend{display:grid;gap:6px;margin-top:20px;font-size:12px;color:#536258}.map-disclaimer{font-size:11px;color:var(--muted);margin:10px 2px 0}.map-info .detail-meta{margin-top:12px;color:#496454;font-weight:700}.attractions{margin-top:30px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}.card .photo{height:155px;background:linear-gradient(135deg,#d9e6d9,#a7bda9);display:flex;align-items:center;justify-content:center;color:#315c46;font-size:32px;position:relative;overflow:hidden}.card .photo img{width:100%;height:100%;object-fit:cover;display:block}.card .photo span{display:none}.card .photo.photo-failed span{display:block}.card-credit{display:block;margin-top:7px;font-size:9px;line-height:1.35;color:#7b877f}.card-credit a{color:#39745b;text-decoration:underline}.card-body{padding:12px}.card h3{font-size:14px;margin:0 0 4px}.card p{font-size:11px;color:var(--muted);margin:0}.foot{max-width:1120px;margin:0 auto;padding:0 22px 30px;color:#7b877f;font-size:11px}
+@media(max-width:760px){.map-layout{grid-template-columns:1fr}.map-art{min-height:0}form{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.hero{padding:52px 22px 65px}.panel{padding:19px}.stop{grid-template-columns:1fr;gap:5px}.cost{white-space:normal}.summary{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){form{grid-template-columns:1fr}.field.wide{grid-column:span 1}.cards{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr}}
+
+.action-bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.action-btn{border:0;border-radius:10px;padding:11px 16px;background:#176b50;color:#fff;font-weight:700;cursor:pointer}
+.action-btn.secondary{background:#e8eee8;color:#176b50;border:1px solid #cddbcf}
+.stop{position:relative}
+.remove-stop{margin-top:10px;border:1px solid #d8dfd8;background:#fff;color:#8b3d36;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:650}
+.saved-panel{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.saved-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.saved-item:last-child{border-bottom:0}
+.saved-item small{display:block;color:var(--muted)}
+@media print{header,.hero,.planner,.map-panel,.attractions,.foot,.action-bar,.saved-panel,#toast{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0;padding:0}#results{display:block!important}.stop{break-inside:avoid}}
+
+
+/* Version 5 finishing touches */
+:focus-visible{outline:3px solid #d69a42;outline-offset:3px}
+button{font:inherit;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+button:active{transform:translateY(1px)}
+.primary:hover,.action-btn:hover{box-shadow:0 5px 14px rgba(23,107,80,.16)}
+.panel,.saved-panel{scroll-margin-top:18px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#173d2e;color:#fff;padding:12px 17px;border-radius:11px;box-shadow:0 8px 28px #102d2433;font-size:13px;font-weight:650;max-width:calc(100% - 32px);text-align:center;transition:opacity .2s ease,transform .2s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.tag{white-space:nowrap}
+.saved-item{flex-wrap:wrap}
+.saved-item button{font-size:12px}
+@media(max-width:760px){header{padding:15px 18px}.nav{font-size:10px}.hero{padding:50px 20px 65px}.hero p{font-size:14px}.section-head{align-items:flex-start;flex-direction:column}.section-head h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="brand">LAHORE <span>TRIP PLANNER</span></div><div class="nav">EXPLORE · PLAN · DISCOVER</div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Your city, your way</div><h1>Discover Lahore<br>at your own pace.</h1><p>Build a day trip around the places you love, the time you have and the budget you want to keep.</p><a href="#planner">Plan my trip ↓</a></div></section>
+<main>
+<section class="panel" id="planner">
+<div class="section-head"><div><h2>Plan your day</h2><p>Tell us about your visit. We'll match places to your interests and organise a sensible sample route.</p></div><span class="tag">SMART PLANNER · VERSION 5 · PHOTOGRAPH EDITION</span></div>
+<form id="tripForm">
+<div class="field"><label for="date">Travel date</label><input id="date" type="date" required></div>
+<div class="field"><label for="start">Start time</label><input id="start" type="time" value="10:00" required></div>
+<div class="field"><label for="end">End time</label><input id="end" type="time" value="14:00" required></div>
+<div class="field"><label for="people">Travellers</label><input id="people" type="number" min="1" max="20" value="2" required></div>
+<div class="field"><label for="budget">Budget per person (PKR)</label><input id="budget" type="number" min="0" step="100" value="2000" required></div>
+<div class="field"><label for="transport">Transport</label><select id="transport"><option value="car">Car / ride-hailing</option><option value="bike">Motorbike</option><option value="public">Public transport</option><option value="walk">Mostly walking</option></select></div>
+<div class="field wide"><label>Interests</label><div class="checks">
+<label class="check"><input type="checkbox" name="interest" value="history" checked> History</label>
+<label class="check"><input type="checkbox" name="interest" value="architecture" checked> Architecture</label>
+<label class="check"><input type="checkbox" name="interest" value="food"> Food</label>
+<label class="check"><input type="checkbox" name="interest" value="nature"> Gardens & nature</label>
+<label class="check"><input type="checkbox" name="interest" value="culture"> Culture</label>
+</div></div>
+<div class="field wide"><label for="setting">Attraction preference</label><select id="setting"><option value="both">A mix of indoor and outdoor</option><option value="indoor">Prefer indoor stops</option><option value="outdoor">Prefer outdoor stops</option></select></div>
+<div class="actions"><button class="primary" type="submit">Generate my itinerary →</button><span class="hint">Planner works offline · Attraction photos need internet.</span></div>
+</form>
+<div class="results" id="results" aria-live="polite"><div class="section-head" style="margin-top:28px"><div><h2>Your Lahore itinerary</h2><p id="routeSubtitle"></p></div><span class="tag">SAMPLE ESTIMATES</span></div><div class="summary" id="summary"></div><div class="itinerary" id="stops"></div><div class="notice" id="notice"></div><div class="action-bar"><button class="action-btn" type="button" id="saveTrip">Save itinerary</button><button class="action-btn secondary" type="button" id="regenerateTrip">Regenerate</button><button class="action-btn secondary" type="button" id="printTrip">Download / Print PDF</button></div></div>
+</section>
+<section class="saved-panel" id="savedPanel"><div class="section-head"><div><h2>My saved trips</h2><p>Saved in this browser on this device.</p></div><span class="tag">OFFLINE</span></div><div id="savedTrips"><p class="muted">You have no saved trips yet.</p></div></section>
+<section class="panel map-panel" id="offlineMap">
+<div class="section-head"><div><h2>Explore Lahore on the map</h2><p>A built-in illustrated map. Select a marker to learn about each attraction.</p></div><span class="tag">WORKS OFFLINE</span></div>
+<div class="map-layout">
+<div class="map-canvas" role="group" aria-label="Illustrated schematic map of Lahore attractions">
+<svg class="map-art" viewBox="0 0 760 430" role="img" aria-label="Schematic map showing Lahore attractions, not for navigation">
+<defs><pattern id="blocks" width="42" height="34" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="31" height="23" rx="4" fill="#e7e9d8"/><path d="M0 31h42M38 0v34" stroke="#d4dac8" stroke-width="1"/></pattern></defs>
+<rect width="760" height="430" fill="#eef1e4"/><rect width="760" height="430" fill="url(#blocks)" opacity=".72"/>
+<path d="M0 350 C130 300 190 370 310 320 S520 290 760 330" fill="none" stroke="#b7d7d0" stroke-width="30" opacity=".9"/><path d="M0 350 C130 300 190 370 310 320 S520 290 760 330" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M70 60 L690 390 M30 260 L720 100 M390 0 L350 430" stroke="#fff" stroke-width="9" opacity=".95"/><path d="M70 60 L690 390 M30 260 L720 100 M390 0 L350 430" stroke="#d9b978" stroke-width="2" opacity=".9"/>
+<text x="35" y="32" fill="#607267" font-size="13" font-weight="700">LAHORE · SCHEMATIC ATTRACTION MAP</text>
+<text x="555" y="405" fill="#71877a" font-size="12">Not to scale</text>
+<g id="mapMarkers"></g>
+</svg>
+</div>
+<aside class="map-info" id="mapInfo"><div class="map-info-icon">🗺️</div><h3>Choose a marker</h3><p>Select any numbered marker on the map to see attraction details.</p><div class="map-legend"><strong>Map guide</strong><span>● Historic sites</span><span>● Gardens & open spaces</span><span>● Food stop</span></div></aside>
+</div>
+<p class="map-disclaimer">This is an offline illustrated overview, not a street map. It does not show live traffic, walking paths or turn-by-turn directions.</p>
+</section>
+<section class="attractions"><div class="section-head"><div><h2>Places to explore</h2><p>Real photographs of Lahore landmarks. Photo credits link to their Wikimedia Commons sources.</p></div></div><div class="cards" id="cards"></div></section>
+</main>
+<div class="foot">Lahore Trip Planner · Version 5 · Planner works offline; attraction photographs load from Wikimedia Commons when online.<br>Planning estimates are illustrative only. Confirm current opening hours, entry fees, closures and transport costs with official sources before travelling.</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const venues=[
+{id:"museum",name:"Lahore Museum",kind:"indoor",duration:60,fee:100,lat:31.5665,lon:74.3149,interests:["history","culture"],desc:"Explore galleries covering art, history and regional heritage."},
+{id:"fort",name:"Lahore Fort",kind:"outdoor",duration:60,fee:500,lat:31.5880,lon:74.3155,interests:["history","architecture"],desc:"Discover the historic fort complex and Mughal-era architecture."},
+{id:"mosque",name:"Badshahi Mosque",kind:"outdoor",duration:40,fee:0,lat:31.5880,lon:74.3107,interests:["history","architecture","culture"],desc:"Visit one of Lahore's best-known landmarks and admire its architecture."},
+{id:"wazir",name:"Wazir Khan Mosque",kind:"outdoor",duration:35,fee:0,lat:31.5800,lon:74.3275,interests:["history","architecture","culture"],desc:"See the richly decorated historic mosque in the Walled City."},
+{id:"shalimar",name:"Shalimar Gardens",kind:"outdoor",duration:55,fee:50,lat:31.5790,lon:74.3830,interests:["history","architecture","nature"],desc:"Walk through the historic garden terraces and landscaped grounds."},
+{id:"food",name:"Fort Road Food Street",kind:"outdoor",duration:45,fee:700,lat:31.5885,lon:74.3125,interests:["food","culture"],desc:"Enjoy a food stop with views of Lahore's historic surroundings."},
+{id:"iqbal",name:"Greater Iqbal Park",kind:"outdoor",duration:45,fee:0,lat:31.5925,lon:74.3095,interests:["nature","history"],desc:"Take a relaxed walk around a major public park."},
+{id:"minar",name:"Minar-e-Pakistan",kind:"outdoor",duration:35,fee:0,lat:31.5925,lon:74.3090,interests:["history","architecture"],desc:"See the national monument within Greater Iqbal Park."}
+];
+const symbols={museum:"🏛️",fort:"🏰",mosque:"🕌",wazir:"🕌",shalimar:"🌳",food:"🍽️",iqbal:"🌿",minar:"🗼"};
+const $=id=>document.getElementById(id);
+let currentPlan=null;
+function mins(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+function clock(n){return `${String(Math.floor(n/60)%24).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`}
+function money(n){return "PKR "+Math.round(n).toLocaleString("en-PK")}
+function mapPosition(v){
+ // Coordinates are projected into a simple schematic canvas for visual orientation only.
+ const minLat=31.565,maxLat=31.595,minLon=74.305,maxLon=74.388;
+ return {x:55+(v.lon-minLon)/(maxLon-minLon)*650,y:55+(maxLat-v.lat)/(maxLat-minLat)*320};
+}
+function showMapDetail(id){
+ const v=venues.find(x=>x.id===id);if(!v)return;
+ $("mapInfo").innerHTML=`<div class="map-info-icon">${symbols[v.id]}</div><h3>${v.name}</h3><p>${v.desc}</p><div class="detail-meta">${v.kind==="indoor"?"Indoor":"Outdoor"} · About ${v.duration} minutes · Sample fee ${money(v.fee)}</div>`;
+}
+function renderMap(){
+ $("mapMarkers").innerHTML=venues.map((v,i)=>{const pos=mapPosition(v);const type=v.id==="food"?"food":v.id==="shalimar"||v.id==="iqbal"?"nature":"";return `<g class="map-pin ${type}" role="button" tabindex="0" aria-label="Show ${v.name}" data-id="${v.id}" transform="translate(${pos.x},${pos.y})"><circle r="15"></circle><text y="1">${i+1}</text></g>`}).join("");
+ document.querySelectorAll(".map-pin").forEach(pin=>{pin.addEventListener("click",()=>showMapDetail(pin.dataset.id));pin.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showMapDetail(pin.dataset.id)}})});
+}
+const photoSources={
+museum:{url:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Front_View_of_Lahore_Museum.jpg/1920px-Front_View_of_Lahore_Museum.jpg?_=20140914174928",author:"Muhammad Ashar",page:"https://commons.wikimedia.org/wiki/File:Front_View_of_Lahore_Museum.jpg"},
+fort:{url:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/LAHORE_FORT.jpg/1280px-LAHORE_FORT.jpg",author:"Tahsin Shah",page:"https://commons.wikimedia.org/wiki/File:LAHORE_FORT.jpg"},
+mosque:{url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Badshahi_Mosque_Lahore_During_Day.jpg/960px-Badshahi_Mosque_Lahore_During_Day.jpg",author:"Iamabdullahawan",page:"https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_Lahore_During_Day.jpg"},
+wazir:{url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Wazir_Khan_mosque%2C_Lahore..JPG/960px-Wazir_Khan_mosque%2C_Lahore..JPG",author:"Kamran Aslam",page:"https://commons.wikimedia.org/wiki/File:Wazir_Khan_mosque,_Lahore..JPG"},
+shalimar:{url:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Shalimar_Gardens%2C_Lahore.jpg/1024px-Shalimar_Gardens%2C_Lahore.jpg",author:"M Umair Astro",page:"https://commons.wikimedia.org/wiki/File:Shalimar_Gardens,_Lahore.jpg"},
+food:{url:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/FOOD_STREET_LAHORE_FORT.jpg/1024px-FOOD_STREET_LAHORE_FORT.jpg",author:"Tahsin Shah",page:"https://commons.wikimedia.org/wiki/File:FOOD_STREET_LAHORE_FORT.jpg"},
+iqbal:{url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Greater_Iqbal_park.jpg/1280px-Greater_Iqbal_park.jpg",author:"Ahsan Shahbaz 19",page:"https://commons.wikimedia.org/wiki/File:Greater_Iqbal_park.jpg"},
+minar:{url:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Minar-e-Pakistan_at_Greater_Iqbal_Park%2C_lahore.jpg/1280px-Minar-e-Pakistan_at_Greater_Iqbal_Park%2C_lahore.jpg",author:"Muhammad Umair Mirza",page:"https://commons.wikimedia.org/wiki/File:Minar-e-Pakistan_at_Greater_Iqbal_Park,_lahore.jpg"}
+};
+function renderCards(){$("cards").innerHTML=venues.map(v=>{const photo=photoSources[v.id];return `<article class="card"><div class="photo"><img src="${photo.url}" alt="Photograph of ${v.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('photo-failed')"><span>${symbols[v.id]}</span></div><div class="card-body"><h3>${v.name}</h3><p>${v.kind==="indoor"?"Indoor":"Outdoor"} · ${v.duration} min · Sample fee ${money(v.fee)}</p><small class="card-credit">Photo: ${photo.author} · <a href="${photo.page}" target="_blank" rel="noopener">Source &amp; licence</a></small></div></article>`}).join("")}
+function distanceKm(a,b){
+ const rad=x=>x*Math.PI/180, dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
+ const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+ return 6371*2*Math.asin(Math.sqrt(h));
+}
+function generate(e){
+ e.preventDefault();
+ const start=mins($("start").value),end=mins($("end").value),budget=Number($("budget").value),people=Number($("people").value),setting=$("setting").value,transport=$("transport").value;
+ if(end<=start){notify("Please choose an ending time later than the starting time.");return}
+ if(!Number.isFinite(budget)||budget<0||!Number.isInteger(people)||people<1||people>20){notify("Please enter a valid budget and between 1 and 20 travellers.");return}
+ const interests=[...document.querySelectorAll('input[name="interest"]:checked')].map(x=>x.value);
+ const modes={car:{speed:24,rate:55},bike:{speed:22,rate:15},public:{speed:16,rate:22},walk:{speed:4,rate:0}};
+ const mode=modes[transport],available=end-start;
+ const candidates=venues.filter(v=>setting==="both"||v.kind===setting).map(v=>({...v,score:v.interests.reduce((n,i)=>n+(interests.includes(i)?4:0),0)}));
+ // Prefer places matching more selected interests; if none were selected, keep all places eligible.
+ candidates.sort((a,b)=>b.score-a.score || a.duration-b.duration);
+ let selected=[],remaining=[...candidates],elapsed=0,spent=0,previous=null;
+ while(remaining.length && selected.length<4){
+  let best=null,bestValue=-Infinity;
+  for(const v of remaining){
+   const km=previous?distanceKm(previous,v):0;
+   const leg=previous?Math.max(5,Math.ceil((km/mode.speed)*60+5)):0;
+   const travelCost=km*mode.rate;
+   const visitCost=v.fee;
+   const minutes=leg+v.duration;
+   if(elapsed+minutes>available || spent+visitCost+travelCost>budget)continue;
+   const value=(v.score*10+20)/(v.duration+leg+1) - km*0.12;
+   if(value>bestValue){bestValue=value;best={...v,km,leg,travelCost,cost:visitCost+travelCost};}
+  }
+  if(!best)break;
+  selected.push(best);remaining=remaining.filter(v=>v.id!==best.id);
+  elapsed+=best.leg+best.duration;spent+=best.cost;previous=best;
+ }
+ if(!selected.length){
+  $("results").classList.add("show");$("routeSubtitle").textContent="We couldn't fit a stop within these constraints.";
+  $("summary").innerHTML="";$("stops").innerHTML='<div class="empty">Try increasing your budget or available time, or choosing a different attraction preference.</div>';
+  $("notice").textContent="No suitable route found using the current sample data.";return;
+ }
+
+ currentPlan={selected,settings:{date:$("date").value,start:$("start").value,end:$("end").value,budget,people,transport,setting,interests}};
+ renderPlan();
+ $("results").classList.add("show");$("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderPlan(){
+ if(!currentPlan)return;
+ const s=currentPlan.settings, selected=currentPlan.selected;
+ const modes={car:{speed:24,rate:55},bike:{speed:22,rate:15},public:{speed:16,rate:22},walk:{speed:4,rate:0}};
+ const mode=modes[s.transport];let previous=null,spent=0,distance=0,now=mins(s.start);
+ selected.forEach(v=>{const km=previous?distanceKm(previous,v):0;const leg=previous?Math.max(5,Math.ceil((km/mode.speed)*60+5)):0;v.km=km;v.leg=leg;v.travelCost=km*mode.rate;v.cost=v.fee+v.travelCost;spent+=v.cost;distance+=km;previous=v;});
+ $("routeSubtitle").textContent=`${s.date} · ${selected.length} stops · ${s.start} to ${s.end}`;
+ $("summary").innerHTML=`<div class="metric"><small>Estimated spend / person</small><strong>${money(spent)}</strong></div><div class="metric"><small>Budget remaining / person</small><strong>${money(Math.max(0,s.budget-spent))}</strong></div><div class="metric"><small>Estimated distance between stops</small><strong>${distance.toFixed(1)} km</strong></div>`;
+ $("stops").innerHTML=selected.length?selected.map((v,i)=>{now+=v.leg;const arrival=now;now+=v.duration;return `<article class="stop"><div class="time">${clock(arrival)} – ${clock(now)}</div><div><h3>${i+1}. ${v.name}</h3><p>${v.desc}</p><span class="pill">${v.kind}</span><span class="pill">${v.duration} min visit</span>${v.leg?`<span class="pill">${v.km.toFixed(1)} km · about ${v.leg} min travel</span>`:'<span class="pill">First selected stop</span>'}<br><button class="remove-stop" type="button" data-remove="${v.id}">Remove this stop</button></div><div class="cost">${money(v.cost)} / person</div></article>`}).join(""):'<div class="empty">All stops have been removed. Regenerate an itinerary to create a new plan.</div>';
+ $("stops").querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>{currentPlan.selected=currentPlan.selected.filter(v=>v.id!==btn.dataset.remove);renderPlan()}));
+ $("notice").textContent=`How this route was planned: attractions matching your interests are prioritised, then stops are arranged using estimated distance, available time and budget. Estimated group spend: ${money(spent*s.people)}. Distances, travel times, fares and entry fees are sample estimates, not live verified. Travel to the first stop is not included.`;
+}
+let toastTimer;
+function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200)}
+function readSaved(){try{return JSON.parse(localStorage.getItem("lahoreSavedTrips")||"[]")}catch{return []}}
+function writeSaved(items){localStorage.setItem("lahoreSavedTrips",JSON.stringify(items));}
+function renderSaved(){
+ const items=readSaved();
+ $("savedTrips").innerHTML=items.length?items.map((item,i)=>`<div class="saved-item"><div><strong>${item.name}</strong><small>${item.date} · ${item.count} stops · ${item.transport}</small></div><div><button class="action-btn secondary" type="button" data-load="${i}">Open</button> <button class="remove-stop" type="button" data-delete="${i}">Delete</button></div></div>`).join(""):'<p class="muted">You have no saved trips yet.</p>';
+ $("savedTrips").querySelectorAll("[data-load]").forEach(b=>b.addEventListener("click",()=>{const item=readSaved()[Number(b.dataset.load)];currentPlan={selected:item.selected,settings:item.settings};renderPlan();$("results").classList.add("show");$("results").scrollIntoView({behavior:"smooth"})}));
+ $("savedTrips").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{const items=readSaved();items.splice(Number(b.dataset.delete),1);writeSaved(items);renderSaved()}));
+}
+$("saveTrip").addEventListener("click",()=>{
+ if(!currentPlan||!currentPlan.selected.length){notify("Generate an itinerary with at least one stop before saving.");return}
+ const items=readSaved(),copy=JSON.parse(JSON.stringify(currentPlan));
+ items.unshift({name:"Lahore trip · "+copy.settings.date,date:copy.settings.date,count:copy.selected.length,transport:copy.settings.transport,selected:copy.selected,settings:copy.settings});
+ try{writeSaved(items.slice(0,20));renderSaved();notify("Your itinerary has been saved on this device.");}catch(err){notify("Could not save this trip. Check your browser storage settings.");}
+});
+$("regenerateTrip").addEventListener("click",()=>{$("tripForm").requestSubmit()});
+$("printTrip").addEventListener("click",()=>{if(!currentPlan){notify("Generate an itinerary first.");return}window.print()});
+renderSaved();
+
+$("tripForm").addEventListener("submit",generate);
+const today=new Date();$("date").value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+renderCards();
+renderMap();
+</script>
+</body></html>
